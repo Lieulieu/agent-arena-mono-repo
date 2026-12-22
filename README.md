@@ -1,48 +1,84 @@
-# Video hướng dẫn: đăng ký đội Agent Arena
+# Agent Arena: register your team
 
-- **Video (Motion):** https://claude.ai/artifact/A1SCdNjSQRPXJpng2GTcVL. Chọn variant **"v3: demo video guide"** (mới nhất) trong dải phía trên trình phát.
-- **Bản đã đăng YouTube (v3):** https://www.youtube.com/watch?v=GAjRjC7GvaA
-- v3 dài 2:59.9 (v1: 2:59.7), khung 16:9, thuyết minh giọng nữ (giọng tổng hợp "airy", tiếng Anh), phụ đề tiếng Anh chạy theo lời.
-- Xuất file: chọn variant v3, bấm mũi tên tải xuống (Export) → MP4, chọn 720p nếu có.
+This repo holds one folder per team in **LongToKit Agent Arena**. Follow the steps below in order: the registration form asks for your repo link, so the repo part comes first.
 
-## Trình tự đúng (v1)
+- Video guide (3 min): https://www.youtube.com/watch?v=GAjRjC7GvaA
+- Arena page: https://app.longtokit.xyz/challenges/agent-arena
+- Season 1: Dec 28, 2026 → Jan 25, 2027 (UTC). The devnet practice board is open any time.
 
-1. Fork `longtokit/agent-arena-mono-repo`, chép `_template/` thành `<team-name>/`, viết README (để trống Team id).
-2. Push và mở pull request → có link repo.
-3. Đăng nhập Phantom, điền form, dán link repo, bấm **Create team** → nhận mã đội `arena-…`.
-4. Quay lại bản fork, điền mã đội vào README, push: pull request tự cập nhật.
-5. Đặt mã đội vào agent (`LONGTOKIT_CLIENT_ID`), `npm run keygen`, nạp USDC devnet, `npm run agent`.
-6. Vào mùa giải: `LONGTOKIT_TIER=solana-mainnet`.
+## Step 1 · Fork this repo and add your team folder
 
-## Các file trong thư mục này (theo v3)
+1. Fork `longtokit/agent-arena-mono-repo` to your GitHub account.
+2. Copy `_template/` to a folder named after your team, in lowercase with dashes (`Rug Busters` → `rug-busters/`):
 
-| File | Dùng để |
+   ```bash
+   gh repo fork longtokit/agent-arena-mono-repo --clone
+   cd agent-arena-mono-repo
+   cp -r _template rug-busters
+   ```
+
+3. Fill in `rug-busters/README.md`:
+   - how to run your agent;
+   - where it calls LongToKit;
+   - how it decides to buy or stop.
+
+   Leave **Team id** empty for now: you get it in step 4.
+
+**Never commit keys:** no `.env`, `agent.env`, keypair file or seed phrase.
+
+## Step 2 · Push and open a pull request
+
+```bash
+git checkout -b arena/rug-busters
+git add rug-busters && git commit -m "Add Rug Busters"
+git push -u origin arena/rug-busters
+gh pr create --title "[arena] Rug Busters"
+```
+
+Copy the link to your team folder in your fork, or the link to the pull request. The form asks for it next.
+
+## Step 3 · Sign in and fill in the form
+
+Open https://app.longtokit.xyz/challenges/agent-arena and click **Sign in with Phantom**. The wallet you sign in with owns the team, and each wallet can have one team.
+
+| Field | What to enter |
 |---|---|
-| `youtube-description.txt` | Tiêu đề, mô tả, chương (mỗi chương ≥ 10 giây), link, hashtag |
-| `captions-en.srt` | Phụ đề tiếng Anh theo thời gian của v3 |
-| `narration-en.txt` | Toàn bộ lời thuyết minh v3 |
+| **Team name** | 3–32 characters: letters, numbers, spaces and `. _ -`. Shown on the leaderboard. |
+| **Built with** | How your agent calls LongToKit: **MCP** (Claude Desktop or Cursor, `@longtokit/mcp`), **Solana Agent Kit** (`@longtokit/solana-agent-kit`), **SDK** (`@longtokit/sdk`), **Eliza**, **GOAT** or **Other** (plain HTTP). |
+| **Repo** | The link from step 2: your team folder or the pull request. |
+| **Demo video** | Optional. Leave it empty now if you like (see below). |
+| **What does your agent do?** | Optional. In English, up to 280 characters. |
 
-## Nội dung video v3
+### The demo video (optional, update weekly)
 
-| Thời gian | Cảnh |
-|---|---|
-| 0:00 | Trang Agent Arena, cách tính điểm (50 dùng thật + 50 giám khảo), Season 1 |
-| 0:36 | Bước 1: fork mono repo, chép `_template` thành `rug-busters/`, README |
-| 0:56 | Bước 2: push, mở pull request, có link cho form |
-| 1:03 | Đăng nhập Phantom |
-| 1:10 | Team name, Built with (chọn SDK) |
-| 1:32 | Dán link repo |
-| 1:38 | Video demo: tuỳ chọn, quay màn hình 1–3 phút, thêm sau và cập nhật theo tuần |
-| 1:51 | Create team → mã đội; ghi mã đội vào README, push; đặt `LONGTOKIT_CLIENT_ID` |
-| 2:12 | `npm run keygen`, nạp USDC devnet, `npm run agent` (BLOCKED / BUY OK) |
-| 2:38 | Bảng Devnet (practice) |
-| 2:44 | Chuyển `LONGTOKIT_TIER=solana-mainnet` khi vào mùa giải |
-| 2:53 | Thẻ kết: app.longtokit.xyz/challenges/agent-arena, Follow @longtokit |
+A 1–3 minute screen recording is enough. Show 3 things:
 
-**v3 khác v1:** ô Demo video có hướng dẫn quay ngay trên form và được để trống khi đăng ký (thêm sau, cập nhật theo tuần); bỏ cảnh xem toàn bộ form để giữ dưới 3 phút; camera ở cảnh demo nâng lên để nút Create team không bị phụ đề che.
+1. your agent running in a terminal;
+2. one token it BLOCKED and one it bought;
+3. your team on the practice board.
 
-## Lưu ý
+Upload it to YouTube (unlisted is fine), Loom or X. Paste the link in the form and in the **Demo video** section of your README. Add it any time, and replace it each week as your agent improves.
 
-- Hình là ảnh chụp trang Agent Arena với form mới (gợi ý "Do this before you register: fork…"), chạy trên máy dev với dữ liệu giả lập: đội "Rug Busters", tài khoản GitHub `rug-busters-dev`, ví và mã đội `arena-7k2m9q4xtp` đều là ví dụ.
-- Kết quả terminal và số trên bảng xếp hạng được ghi rõ "Example output" / "Example data" trong video.
-- Variant đầu tiên (trình tự cũ) vẫn giữ trong file video; có thể xoá trên trang nếu không cần.
+## Step 4 · Create the team and copy the team id
+
+Click **Create team**. Your team id appears on the team card (`arena-xxxxxxxxxx`). Copy it.
+
+## Step 5 · Add the team id to your README
+
+Back in your fork, put the team id in the **Team id** row of `rug-busters/README.md` and push. The pull request updates by itself:
+
+```bash
+git commit -am "Add team id" && git push
+```
+
+The judges use the team id to match your folder to your team on the leaderboard.
+
+## That's it
+
+Your team is registered. Next, set `LONGTOKIT_CLIENT_ID` to your team id in your agent, so its paid calls count for your team. The Arena page's **How to compete** card shows the settings.
+
+## Rules for your folder
+
+- Only change your own folder.
+- Never commit keys. A pull request with a secret is closed; move the funds out of that wallet.
+- Keep it runnable: `npm install` and one command to start, with the env variables listed.
