@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Team id | `arena-xxxxxxxxxx` |
+| Team id | `arena-ecnq35ts9m` |
 | Built with | MCP  |
 | Demo | https://youtu.be/… |
 | Contact | X @… |
